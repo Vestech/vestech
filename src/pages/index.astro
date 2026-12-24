@@ -1,63 +1,89 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+// Úvodní stránka firmy. Skripty a obrázky jsou v public/.
 ---
-<BaseLayout title="Výzkum na hraně technologií" lang="cs">
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<title>Vestech Research</title>
+<meta name="description" content="Testování softwaru, domácí a zahradní automatizace, IoT hardware, robotika a aplikace na míru.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#060709">
+<link rel="icon" href="/ikona.svg">
+<link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://vestech.cz/">
+<meta property="og:title" content="Vestech Research"><meta property="og:description" content="Testování softwaru, domácí a zahradní automatizace, IoT hardware a robotika."><meta property="og:image" content="https://vestech.cz/nahled.jpg"><meta property="og:url" content="https://vestech.cz/"><meta property="og:locale" content="cs_CZ">
+<style is:inline>
+@font-face{font-family:Archivo;src:url(/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+2113}
+@font-face{font-family:Archivo;src:url(/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{color-scheme:dark;--bg:#060709;--pan:#0e1117;--ink:#f3f6fa;--mut:#a3adbd;--blu:#2e5bff;--ice:#8fe9ff;--lin:#ffffff1f}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-stretch:125%;font-weight:700;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(33px,4.3vw,58px)}h2{font-size:clamp(28px,3.7vw,50px)}h3{font-size:clamp(23px,2.7vw,36px)}
+a{color:inherit;text-decoration:none}a:focus-visible,input:focus-visible{outline:3px solid var(--ice);outline-offset:4px}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.mut{color:var(--mut)}
+.hero{position:relative;min-height:min(100svh,860px);display:flex;flex-direction:column;padding:22px max(5vw,16px) 0;overflow:hidden}
+#scena{position:absolute;inset:0;width:100%;height:100%;display:block}.bez3d #scena{display:none}.bez3d{background:#060709 url(/uvod.jpg) center/cover}
+.hero>*:not(canvas){position:relative;z-index:1;width:100%;max-width:1240px;margin-inline:auto}
+header{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between}header img{height:44px;display:block}
+nav{display:flex;gap:26px}nav a{padding:11px 0;font-weight:500}nav a:hover{color:var(--ice)}
+.txt{margin-block:auto;padding-block:40px;pointer-events:none}.txt>*{max-width:11.5em}.txt p{text-wrap:balance;font-size:20px;max-width:25em;margin:22px 0 32px;color:#d4dbe5}.txt a{pointer-events:auto}
+.hero>.kod{position:absolute;right:max(5vw,calc(50vw - 620px));top:82px;width:264px;margin:0;background:var(--pan);padding:10px 0 9px}.kod pre{margin:0;font:12px/1.5 ui-monospace,Consolas,Menlo,monospace;color:#d4dbe5;overflow:hidden}.kod span{display:block;padding:0 14px;white-space:pre}.kod .ted{background:var(--blu);color:#fff}.kod i,.kod b,.kod u{font-style:normal;font-weight:400;text-decoration:none}.kod i{color:#8aa6ff}.kod b{color:var(--ice)}.kod .ted *{color:#fff}#stav{padding:6px 14px 0;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.btn{display:inline-block;max-width:none;background:var(--blu);color:#fff;font-weight:650;padding:15px 30px 15px 24px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);transition:background .2s,color .2s}.btn:hover{background:var(--ice);color:var(--bg)}
+.uv{margin-top:14px}#rez{width:100%;display:block}#rez g[data-k]{transition:opacity .3s}#rez[data-v] g[data-k]{opacity:.16}#rez[data-v] g.akt,#rez[data-v=test] g[data-k]{opacity:1}#rez g[data-k=test]{opacity:0}
+.sc{display:flex;flex-wrap:wrap;gap:3px;margin:clamp(24px,3vw,40px) 0 3px}.sc button{flex:1 1 150px;font:600 16px Archivo,Arial,sans-serif;color:var(--ink);background:var(--pan);border:0;padding:14px 12px;cursor:pointer}.sc button:hover{background:#1c2330}.sc button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#nebe{fill:var(--n,#0b1536);transition:fill .5s}#slunce{fill:#f3f6fa;opacity:0;transition:opacity .5s}#snih{opacity:0;transition:opacity .5s}.horko #slunce,.pryc #slunce{opacity:1}.mraz #snih{opacity:.85}.vecer{--n:#0c1840}.rano{--n:#1b3a8f}.horko{--n:#2e5bff}.mraz{--n:#060a18}.pryc{--n:#18317a}
+.kuz{fill:#8fe9ff;opacity:0;transition:opacity .4s}.d-svetla .kuz{opacity:.2}.sklo{fill:var(--n,#0b1536);transition:fill .5s}.zal{opacity:0;transition:opacity .4s}.d-zaluzie .zal{opacity:1}.top{fill:#4b566a;transition:fill .4s}.d-topeni .top{fill:#8fe9ff}.zam{fill:#6b7789}.d-zamek .zam{fill:#8fe9ff}.lampa{fill:#4b566a}.d-svetla .lampa{fill:#8fe9ff}
+.trub,.sig{fill:none;stroke:#3a4456;stroke-width:6}.d-zavlaha .trub{stroke:#2e5bff}.sig{stroke:#8fe9ff;stroke-width:3;stroke-dasharray:3 9;stroke-linecap:round}.str{fill:none;stroke:#8fe9ff;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1 11;opacity:0;transition:opacity .4s}.d-zavlaha .str{opacity:1}
+.p1,.p2,.p3{fill:#3a4456;transition:fill .3s}.p1k,.p2k,.p3k{transition:transform .3s}.d-svetla .p1,.d-topeni .p2,.d-zavlaha .p3{fill:#2e5bff}.d-svetla .p1k,.d-topeni .p2k,.d-zavlaha .p3k{transform:translateX(28px)}
+.ob{display:grid;margin-top:3px;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--pan)}.ob button{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:22px 20px 26px;cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:background .2s}.ob b{font-stretch:125%;font-size:18px;line-height:1.2;letter-spacing:-.02em}.ob span{color:var(--mut);font-size:16px;line-height:1.45}.ob button[aria-pressed=true]{background:var(--blu)}.ob button[aria-pressed=true] span{color:#fff}button:focus-visible{outline:3px solid var(--ice);outline-offset:-3px}
+@media(max-width:760px){.ob{grid-template-columns:minmax(0,1fr)}.ob button{padding:18px 20px;border-bottom:3px solid var(--bg)}}
+.sim{background:var(--pan)}.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,80px);align-items:center}.sg h2+p{margin:20px 0 30px}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--pan);margin:3px 0 0}.st div{padding:16px 20px}.st dt{color:var(--mut);font-size:15px}.st dd{margin:2px 0 0;font-weight:600;line-height:1.35}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px;margin-bottom:22px;font-weight:600;cursor:pointer}.chk input{width:24px;height:24px;flex:none;accent-color:var(--blu)}button.btn{font:650 17px Archivo,Arial,sans-serif;border:0;cursor:pointer}
+.beh{background:var(--bg);padding:clamp(20px,2.600vw,34px)}#souhrn{font-stretch:125%;font-weight:700;font-size:clamp(23px,2.7vw,36px);letter-spacing:-.025em;line-height:1.1;margin-bottom:18px}#testy{list-style:none;margin:0;padding:0}#testy li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 12px;padding:9px 0;min-height:45px}#testy svg{width:24px;height:24px;margin-top:1px}#testy p{grid-column:2;color:var(--ice);font-size:16px}#testy .ceka{opacity:.4}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;margin-top:clamp(40px,5vw,72px)}.tri h3{font-size:22px;margin-bottom:8px}
+.kr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(36px,4vw,60px)}.kr div{padding:26px 26px 0 0;border-top:3px solid var(--blu)}.kr h3{font-size:22px;margin-bottom:10px}
+.blu{background:var(--blu)}.blu .mail{display:inline-block;font-stretch:125%;font-weight:700;font-size:clamp(25px,5vw,68px);letter-spacing:-.03em;line-height:1.15;margin:22px 0 14px;border-bottom:4px solid}.blu .mail:hover{color:var(--bg)}
+footer{padding:26px max(5vw,16px);font-size:15px;color:var(--mut)}footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+@media(max-width:1100px){.hero{min-height:1130px}#scena{height:calc(100% - 262px)}.kod pre{font-size:13.5px;line-height:1.55}#stav{font-size:15px}.hero>.kod{position:relative;right:auto;top:auto;width:calc(100% + 2*max(5vw,16px));margin:0 calc(-1*max(5vw,16px));max-width:none;padding-inline:max(0px,calc(5vw - 16px))}.txt{margin-block:0 auto;padding-top:34px}.txt p{font-size:18px;margin:16px 0 22px}}@media(max-width:860px){.sg{grid-template-columns:minmax(0,1fr)}.kr{grid-template-columns:minmax(0,1fr);gap:30px}.kr div{padding-top:20px}}
+@media(max-width:760px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}.tri{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){nav{gap:17px;font-size:16px}header img{height:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
+</style></head><body>
+<div class="hero" id="uvod"><canvas id="scena" role="img" aria-label="Robotické rameno vypaluje laserem logo Vestech do kovového plechu"></canvas>
+<header><a href="#uvod" aria-label="Vestech Research, úvod"><img src="/logo-svetle.svg" alt="Vestech Research"></a><nav aria-label="Hlavní"><a href="#obory">Obory</a><a href="#testovani">Testování</a><a href="#postup">Postup</a><a href="#kontakt">Kontakt</a></nav></header>
+<div class="txt"><h1>Propojujeme software s&nbsp;fyzickým světem</h1><p>Testování softwaru, domácí a&nbsp;zahradní automatizace, IoT hardware a&nbsp;robotika. Od prvního prototypu po ověřený provoz.</p><a class="btn" href="#kontakt">Napsat nám</a></div>
+<div class="kod"><pre id="kod" aria-label="Program, který řídí rameno"></pre><p id="stav"></p></div></div>
 
-  <!-- ===== HERO ===== -->
-  <section class="relative overflow-hidden min-h-[70vh] md:min-h-[78vh] flex items-start">
-    <div class="absolute inset-0 pointer-events-none" style="background-image:url('/images/hero-tree-tech.jpg'); background-size:cover; background-position:center center;"></div>
-    <div class="absolute inset-0 pointer-events-none" style="background:
-      linear-gradient(90deg, rgba(2,8,7,0.68) 0%, rgba(2,8,7,0.42) 34%, rgba(2,8,7,0.16) 58%, rgba(2,8,7,0.08) 100%),
-      linear-gradient(180deg, rgba(2,8,7,0.22) 0%, rgba(2,8,7,0.08) 32%, rgba(2,8,7,0.32) 100%);"></div>
-    <div class="absolute inset-0 grid-bg opacity-10 pointer-events-none"></div>
-        <div class="relative z-10 w-full max-w-6xl mx-auto px-6 pt-14 pb-20 md:px-10 md:pt-20 md:pb-24 lg:px-14 lg:pt-24 lg:pb-28">
-      <div class="max-w-2xl">
-        <div class="tag w-fit mb-5">VesTech Research</div>
-        <h1 class="text-4xl md:text-6xl lg:text-7xl font-black leading-tight mb-6" style="font-family:'Space Grotesk',sans-serif">
-          <span class="text-[#f2fff3]">Výzkum na</span><br/>
-          <span class="glow-green" style="color:#00ff41">hraně technologií</span>
-        </h1>
-        <p class="text-[#d7f5d9] text-lg md:text-xl leading-relaxed max-w-xl mb-8 drop-shadow-[0_2px_20px_rgba(0,0,0,0.45)]">
-          AI, QA, Fintech a DevOps — pohledem praktiků z <span id="typewriter" class="text-[#00ff41] font-semibold">první linie</span><span class="typewriter-cursor"></span>.
-        </p>
-        <div class="flex gap-4 flex-wrap">
-          <a href="/blog" class="btn-primary">Číst blog →</a>
-          <a href="/about" class="text-[#d7f5d9] hover:text-[#00e5cc] transition-colors flex items-center gap-1 text-sm md:text-base">
-            O nás →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="band" id="obory"><div class="in"><h2>Dům, který reaguje sám</h2><p class="mut uv">Změňte situaci a sledujte, co udělá dům i zahrada. Kliknutím na obor níže zjistíte, kterou část řeší.</p><div class="sc" role="group" aria-label="Situace"><button type="button" id="s-vecer" data-s="vecer" aria-pressed="true">Suchý večer</button><button type="button" id="s-rano" data-s="rano" aria-pressed="false">Ráno</button><button type="button" id="s-horko" data-s="horko" aria-pressed="false">Horké odpoledne</button><button type="button" id="s-mraz" data-s="mraz" aria-pressed="false">Mrazivá noc</button><button type="button" id="s-pryc" data-s="pryc" aria-pressed="false">Nikdo doma</button></div><svg id="rez" viewBox="0 0 1000 500" role="img" aria-label="Dům v řezu a zahrada: okna se žaluziemi, svítidla, topení, řídicí jednotka, postřikovače, venkovní senzor, robot a telefon s aplikací">
+<path id="nebe" d="M0 0H1000V410H0Z"/><circle id="slunce" cx="560" cy="80" r="38"/><g id="snih" fill="#fff"><circle cx="545" cy="60" r="4"/><circle cx="600" cy="150" r="4"/><circle cx="655" cy="210" r="3"/><circle cx="560" cy="250" r="4"/><circle cx="905" cy="70" r="4"/><circle cx="960" cy="170" r="4"/><circle cx="885" cy="215" r="3"/><circle cx="640" cy="50" r="3"/><circle cx="700" cy="290" r="4"/><circle cx="30" cy="60" r="4"/><circle cx="90" cy="30" r="3"/></g>
+<path fill="#11151d" d="M0 410H1000V500H0Z"/><path fill="#252e3d" d="M0 410H1000V424H0Z"/>
+<path fill="#dfe5ec" d="M264 14 526 150 518 168 264 38 26 168 18 150Z"/><path fill="#1a212d" d="M264 38 500 160V410H44V160Z"/><path fill="#2b3444" d="M44 160H56V410H44ZM488 160H500V410H488ZM264 176H274V410H264ZM56 166H488V176H56Z"/>
+<g data-k="dum"><g class="svetlo"><path class="kuz" d="M140 212H180L236 400H84ZM356 212H396L452 400H300Z"/></g><path fill="#dfe5ec" d="M158 176H162V200H158ZM374 176H378V200H374ZM136 212Q136 198 160 198T184 212ZM352 212Q352 198 376 198T400 212Z"/>
+<path fill="#0b0e14" d="M74 226H132V318H74Z"/><path class="sklo" d="M79 231H127V313H79Z"/><g class="zal"><path fill="#aeb8c7" d="M79 231H127V239H79ZM79 243H127V251H79ZM79 255H127V263H79ZM79 267H127V275H79ZM79 279H127V287H79ZM79 291H127V299H79ZM79 303H127V311H79Z"/></g>
+<path class="top" d="M74 344H84V396H74ZM88 344H98V396H88ZM102 344H112V396H102ZM116 344H126V396H116ZM70 352H130V360H70Z"/>
+<path fill="#36507f" d="M168 366Q168 346 186 346H236Q250 346 250 366V404H168Z"/><path fill="#4a689f" d="M160 374H176V404H160ZM242 374H258V404H242ZM170 380H248V394H170Z"/>
+<path fill="#36425a" d="M416 270H476V410H416Z"/><circle class="zam" cx="428" cy="344" r="6"/>
+<path fill="#3a4456" d="M560 340H566V410H560Z"/><path class="lampa" d="M550 322H576V342H550Z"/>
+<path fill="#dfe5ec" d="M633 394H647V416H633ZM773 394H787V416H773Z"/><path class="str" d="M640 392Q600 316 546 402M640 392Q616 290 580 340M640 392Q680 316 706 402M640 392Q664 290 700 340M780 392Q740 316 722 402M780 392Q756 290 730 340M780 392Q820 316 846 402"/><path class="trub" d="M500 456H780M640 456V416M780 456V416"/></g>
+<g data-k="iot"><path class="sig" d="M344 292H400V470H714V410"/><path fill="#dfe5ec" d="M700 372H728V410H700Z"/><path fill="#8fe9ff" d="M707 380H721V388H707Z"/><path fill="#8d99ab" d="M711 410H717V446L714 454 711 446Z"/><path fill="#0b0e14" d="M302 262H342V322H302Z"/><path fill="#8fe9ff" d="M307 268H337V282H307Z"/><path fill="#2e5bff" d="M307 290H319V312H307ZM325 290H337V312H325Z"/></g>
+<g data-k="tisk"><path fill="#dfe5ec" fill-rule="evenodd" d="M292 250H352V334H292ZM302 262V322H342V262Z"/><path stroke="#8d99ab" stroke-width="2" d="M292 256H352M292 328H352M297 266V318M347 266V318"/><path fill="#dfe5ec" d="M310 334H334L328 348H316Z"/></g>
+<g data-k="robot"><path fill="#dfe5ec" d="M862 380Q862 356 888 356H942Q964 356 968 380V394H862Z"/><path fill="#2e5bff" d="M862 382H968V388H862Z"/><circle cx="886" cy="396" r="15" fill="#3a4456"/><circle cx="886" cy="396" r="6" fill="#dfe5ec"/><circle cx="946" cy="396" r="15" fill="#3a4456"/><circle cx="946" cy="396" r="6" fill="#dfe5ec"/><path fill="none" stroke="#dfe5ec" stroke-width="13" d="M920 356 938 294 886 270"/><circle cx="938" cy="294" r="11" fill="#8fe9ff"/><circle cx="920" cy="354" r="11" fill="#3a4456"/><path fill="none" stroke="#8d99ab" stroke-width="6" d="M886 270 866 280V296M886 270 878 292V304"/></g>
+<g data-k="app"><rect x="742" y="42" width="116" height="200" rx="16" fill="#dfe5ec"/><rect x="750" y="52" width="100" height="180" rx="9" fill="#0b0e14"/><path fill="none" stroke="#8fe9ff" stroke-width="4" d="M762 92 780 78 796 86 816 66 838 76"/><path fill="#8fe9ff" d="M762 106H838V113H762Z"/><rect class="p1" x="762" y="128" width="54" height="26" rx="13"/><rect class="p2" x="762" y="162" width="54" height="26" rx="13"/><rect class="p3" x="762" y="196" width="54" height="26" rx="13"/><g fill="#fff"><circle class="p1k" cx="775" cy="141" r="9"/><circle class="p2k" cx="775" cy="175" r="9"/><circle class="p3k" cx="775" cy="209" r="9"/></g></g>
+<g data-k="test"><g transform="translate(103 226)"><circle r="19" fill="#2e5bff"/><path d="M-9 0-2 7 10-7" fill="none" stroke="#fff" stroke-width="5"/></g><g transform="translate(376 186)"><circle r="19" fill="#2e5bff"/><path d="M-9 0-2 7 10-7" fill="none" stroke="#fff" stroke-width="5"/></g><g transform="translate(342 252)"><circle r="19" fill="#2e5bff"/><path d="M-9 0-2 7 10-7" fill="none" stroke="#fff" stroke-width="5"/></g><g transform="translate(640 360)"><circle r="19" fill="#2e5bff"/><path d="M-9 0-2 7 10-7" fill="none" stroke="#fff" stroke-width="5"/></g><g transform="translate(714 352)"><circle r="19" fill="#2e5bff"/><path d="M-9 0-2 7 10-7" fill="none" stroke="#fff" stroke-width="5"/></g><g transform="translate(858 52)"><circle r="19" fill="#2e5bff"/><path d="M-9 0-2 7 10-7" fill="none" stroke="#fff" stroke-width="5"/></g><g transform="translate(938 262)"><circle r="19" fill="#2e5bff"/><path d="M-9 0-2 7 10-7" fill="none" stroke="#fff" stroke-width="5"/></g></g>
+</svg><dl class="st" aria-live="polite"><div><dt>Světla</dt><dd id="v-svetla"></dd></div><div><dt>Topení</dt><dd id="v-topeni"></dd></div><div><dt>Žaluzie</dt><dd id="v-zaluzie"></dd></div><div><dt>Závlaha</dt><dd id="v-zavlaha"></dd></div></dl><div class="ob" role="group" aria-label="Obory"><button type="button" id="o-test" data-o="test" aria-pressed="false"><b>Testování softwaru</b><span>Hlavní obor. Strategie testování, automatizované testy, API, regrese a kontrola před vydáním. Pro vlastní projekty i jako samostatná služba.</span></button><button type="button" id="o-dum" data-o="dum" aria-pressed="false"><b>Domácí a zahradní automatizace</b><span>Světla, topení, stínění, zámky i závlaha. Zařízení různých značek pod jedním ovládáním.</span></button><button type="button" id="o-iot" data-o="iot" aria-pressed="false"><b>IoT hardware</b><span>Senzory a řídicí jednotky, které měří, hlásí a samy zasáhnou. Data zůstávají pod vaší kontrolou.</span></button><button type="button" id="o-robot" data-o="robot" aria-pressed="false"><b>Robotika</b><span>Jednoúčelové stroje, manipulátory a pohyblivé prototypy. Mechanika, řízení i software v jednom návrhu.</span></button><button type="button" id="o-app" data-o="app" aria-pressed="false"><b>Aplikace a AI</b><span>Ovládání, přehledy a automatizace na míru. AI tam, kde ušetří práci.</span></button><button type="button" id="o-tisk" data-o="tisk" aria-pressed="false"><b>3D tisk a prototypy</b><span>Krytky, držáky, mechanické díly a malé série. Od náčrtu k hotovému dílu.</span></button></div></div></section>
 
-</BaseLayout>
+<section class="band sim" id="testovani"><div class="in sg"><div><h2>Chybu najdeme dřív než vaši uživatelé</h2><p class="mut">Testování je naše hlavní řemeslo. Tyhle testy běží přímo ve vašem prohlížeči a kontrolují pravidla domu o kousek výš. Zkuste do pravidel vložit chybu.</p>
+<label class="chk" for="chyba"><input type="checkbox" id="chyba"><span>Vložit chybu: závlaha ignoruje déšť</span></label><button type="button" class="btn" id="spust">Spustit testy</button></div>
+<div class="beh"><p id="souhrn" role="status"></p><ul id="testy"></ul></div></div>
+<div class="in tri"><div><h3>Strategie a řízení</h3><p class="mut">Co testovat, v jakém pořadí a kdy je software připravený k vydání.</p></div><div><h3>Automatizace</h3><p class="mut">Testy rozhraní a API, které se spustí při každé změně.</p></div><div><h3>Nezávislá kontrola</h3><p class="mut">Projdeme vaši aplikaci a dostanete seznam chyb podle závažnosti.</p></div></div></section>
 
-<script is:inline>
-(function () {
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<section class="band" id="postup"><div class="in"><h2>Od nápadu k běžícímu systému</h2><div class="kr">
+<div><h3>Zadání</h3><p class="mut">Projdeme, co má systém dělat a v jakých podmínkách.</p></div>
+<div><h3>Návrh</h3><p class="mut">Dostanete písemný rozsah, cenu a termín.</p></div>
+<div><h3>Prototyp</h3><p class="mut">Ověříme nejrizikovější část dřív, než vznikne zbytek.</p></div>
+<div><h3>Provoz</h3><p class="mut">Otestujeme, spustíme, zaškolíme a domluvíme další péči.</p></div></div></div></section>
 
-
-  /* ── Typewriter ── */
-  (function () {
-    var words = ['první linie', 'umělé inteligence', 'QA testování', 'fintechu', 'bezpečnosti'];
-    var el = document.getElementById('typewriter');
-    if (!el) return;
-    if (reduced) { el.textContent = words[0]; return; }
-    var wi = 0, ci = words[0].length, deleting = false;
-    function tick() {
-      var word = words[wi];
-      if (!deleting) {
-        el.textContent = word.slice(0, ci + 1);
-        ci++;
-        if (ci === word.length) { deleting = true; setTimeout(tick, 1600); return; }
-      } else {
-        el.textContent = word.slice(0, ci - 1);
-        ci--;
-        if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
-      }
-      setTimeout(tick, deleting ? 52 : 88);
-    }
-    setTimeout(tick, 2200);
-  })();
-})();
-</script>
+<section class="band blu" id="kontakt"><div class="in"><h2>S čím vám pomůžeme?</h2><a class="mail" href="mailto:info@vestech.cz">info@vestech.cz</a><p>Popište nápad nebo software k otestování. Ozveme se s otázkami a návrhem dalšího kroku.</p></div></section>
+<footer><div class="in"><span>Vestech Research. Provozovatel: Ondřej Veselý, IČO 08306818, Malá Veleň 50, 405 02, zapsán v živnostenském rejstříku.</span></div></footer>
+<script is:inline src="/three.min.js"></script><script is:inline src="/logo-draha.js"></script><script is:inline src="/scena.js"></script><script is:inline src="/dum.js"></script><script is:inline src="/testy.js"></script>
+</body></html>

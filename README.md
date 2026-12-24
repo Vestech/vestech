@@ -1,6 +1,8 @@
 # VesTech Research
 
-Blog VesTech Research — výzkum na hraně technologií.
+Firemní web Vestech Research.
+
+Úvod je v `src/pages/index.astro`, jeho skripty, písma a obrázky v `public/`. Pravidla ukázkového domu (`public/dum.js`) kontrolují testy v `public/testy.js`, které běží přímo na stránce. Blog je dočasně skrytý přesměrováním v `public/_redirects`; po odstranění řádků se vrátí.
 
 **Tech stack:** Astro 6 · Tailwind CSS 4 · TypeScript  
 **Hosting:** Cloudflare Pages  

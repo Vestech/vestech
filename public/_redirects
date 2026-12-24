@@ -1,0 +1,6 @@
+# Blog se vrátí s ukázkami realizací. Do té doby vedou staré adresy na úvod.
+/blog / 302
+/blog/* / 302
+/about / 302
+/en / 302
+/en/* / 302
